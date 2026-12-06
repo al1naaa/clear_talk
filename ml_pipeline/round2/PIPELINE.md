@@ -34,8 +34,7 @@ Notebooks: `r2_prep.py` (steps 1-8, what is new in this round), `r2_model.py` (s
 
 ## Delegation (2026-10-13, evening)
 
-After the round-1 results the user was offered four improvements and answered: "все улучшения сделай - и большую
-модель можешь, и остальное, хорошо и качественно прям главное сделай". The offer for this one read: train the
+After Round 1, four improvements including a larger model were approved. The proposed experiment was to train the
 decoder of the Kazakh turbo model on the mixed recordings, one night on the Acer, with a new check and a new test
 set built from unused recordings - "this is the permission for a new training run". Her standing rule from the
 start of the project still applies: pass the pipeline stops yourself, the final test included, but write

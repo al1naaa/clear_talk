@@ -26,7 +26,7 @@ The deployed profile retains the validation-selected Round 2 step-600 model, gen
 
 For the course assessment, start with the [technical defense guide](docs/TECHNICAL_GUIDE.md): dataset card, preprocessing, architecture, training setup, learning curves, held-out test results, limitations and file-by-file evidence.
 
-## Three-language experiments · 21 November 2026
+## Three-language experiments
 
 Models and checkpoints were chosen on validation audio. The independent control used automatic Russian, Kazakh and English routing on 54 recordings. Each cell shows WER / CER. The same 18 sources per language were rendered in all three conditions.
 

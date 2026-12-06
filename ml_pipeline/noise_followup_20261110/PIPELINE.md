@@ -58,7 +58,7 @@ Resource plan: restore the exact public source corpus files and training base fi
 
 - Gate A: approved 2026-11-10
 
-User response: "Да, готовь данные по этому плану". Next phase restores and audits inputs, documents exclusions, fixes source/noise splits and prepares augmentation. Gate B is required before fitting. A new independent test strategy is required before Gate C because previous test results have already been inspected.
+Data preparation was approved according to this plan. Next phase restores and audits inputs, documents exclusions, fixes source/noise splits and prepares augmentation. Gate B is required before fitting. A new independent test strategy is required before Gate C because previous test results have already been inspected.
 
 Restoration starts with FLEURS train/dev for kk/ru/en, pinned to the recorded source revision and checked against the original SHA-256 manifest. Previously used test audio is not downloaded. Broader broadcast/noise/overlap coverage remains required for promotion. The chat workspace links its active `ml_pipeline` to this experiment so its existing profile and figures can be checked by the gate hook.
 

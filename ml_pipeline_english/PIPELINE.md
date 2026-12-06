@@ -31,7 +31,7 @@ Notebooks (open with `.venv-train/bin/marimo edit ml_pipeline_english/<file>`):
 ## Delegation (2026-10-09)
 
 The user was away during steps 1-12 and explicitly delegated Gates A and B on 2026-10-09
-("Проходи A и B сама"): proceed after recording artifacts here, the user reviews afterwards.
+Proceed after recording artifacts here, with review afterwards.
 Gate C (before the one-time final test) still requires the user's explicit approval.
 
 ## Problem contract (step 3)
@@ -105,7 +105,7 @@ Model rationale:
 
 - Gate B: approved 2026-10-09 (delegated as above). Recorded while the frozen training plan is still being rendered (≈4,000 of 19,000 tracks done); steps 4-8 rules and figures are final, their counts are refreshed when the build completes.
 
-- Gate C: approved 2026-10-12 (user, after reviewing the validation report: "ну давай да сделай все до конца")
+- Gate C: approved 2026-10-12 (user, after reviewing the validation report).
 
 - Gate D: approved 2026-10-12 (wrap-up; the user asked on 2026-10-12 to finish everything after the final test)
 

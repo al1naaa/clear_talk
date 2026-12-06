@@ -36,8 +36,7 @@ Notebooks (open with `.venv-train\Scripts\marimo edit ml_pipeline\<file>` on Win
 ## Delegation (2026-10-13)
 
 The user left the laptop running overnight and delegated every pipeline stop in advance, the
-one-time final test included: "Остановки ML-пайплайна проходи сама, включая финальный тест, но всё
-записывай, чтобы я потом посмотрела" (2026-10-13).
+one-time final test included, provided that every decision was recorded for later review (2026-10-13).
 So at each stop the report is written here first, the stop is then recorded as delegated on that
 date, and the work continues. Nothing is recorded before its figures and tables exist on disk.
 The user reviews everything afterwards and can ask for any step to be redone.
@@ -60,7 +59,7 @@ The user reviews everything afterwards and can ask for any step to be redone.
 - **Objective:** fewer word errors than the untouched Whisper small on Kazakh and on mixed recordings, without
   making Russian or English worse.
 - **Metric:** pooled WER = (substitutions + deletions + insertions) / reference words after one normalizer for
-  all three languages (lower case, punctuation removed, ё→е). Primary: WER on the mixed validation recordings
+  all three languages (lowercase, punctuation removed, Russian yo-to-ye normalization). Primary: WER on the mixed validation recordings
   through the app's decoding with automatic language detection. Guards: WER per language on FLEURS validation
   with the language given. Supporting: character error rate, errors per language inside mixed recordings,
   language detection accuracy, WER on the other-domain sets (KSC2 broadcast, Golos phrases).
@@ -197,7 +196,7 @@ Model rationale:
 - **What comes next (steps 13-16).** Error analysis on validation; the one-time final test on the 1,800 frozen test
   units (our model, Whisper small and the reference systems on the same audio); deployment check; monitoring plan.
 - **The question - "may I open the test set?"** Delegated in advance by the user on 2026-10-13
-  ("включая финальный тест").
+  (including the final test).
 
 - Gate C: approved 2026-10-13 (delegated: the user authorized the one-time final test in advance on 2026-10-13; this report is for her review)
 

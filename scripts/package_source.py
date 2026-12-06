@@ -12,7 +12,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 INCLUDE = [
-    "README.md", "README_RU.md", "LICENSE", "requirements.txt", "requirements-dev.txt", "requirements-train.txt", "pytest.ini",
+    "README.md", "LICENSE", "requirements.txt", "requirements-dev.txt", "requirements-train.txt", "requirements-pitch.txt", "pytest.ini",
     "Dockerfile", ".dockerignore", "Start ClearTalk.command", "Start ClearTalk.bat",
     "backend/*.py", "web/*", "cleartalk_asr/*.py", "scripts/*.py", "tests/*.py",
     "ml_pipeline_english/*.py", "ml_pipeline_english/PIPELINE.md", "ml_pipeline_english/data_profile.json",
@@ -22,7 +22,7 @@ INCLUDE = [
     "data/asr/plans/*", "data/asr/results/*.json", "data/v4/esc10/manifest.json", "data/v4/esc10/LICENSE",
     "data/demo/metadata.json", "data/demo/mix.wav", "data/demo/noise.wav", "data/demo/source1.wav", "data/demo/source2.wav",
     "deployment/*", "notebooks/*.ipynb",
-    "docs/DETAILS*.md", "docs/DEMO_RU.md", "docs/NOISE_ROADMAP.md", "docs/LOCAL_CHECK_2026-11-10.json", "docs/NOISE_SMOKE_2026-11-10.json",
+    "docs/DETAILS.md", "docs/DEMO.md", "docs/TECHNICAL_GUIDE.md", "docs/NOISE_ROADMAP.md", "docs/LOCAL_CHECK_2026-11-10.json", "docs/NOISE_SMOKE_2026-11-10.json",
     # multilingual work: code, frozen recipes, validation/test transcripts and scores, the assembled demo
     "cleartalk_ml/*.py", "data/ml/plans/*", "data/ml/results/*.json", "data/ml/results/hyp/*.jsonl",
     "data/ml/results/hyp-test/*.jsonl", "data/ml/downloads.json", "data/demo/conversation.wav", "data/demo/conversation.json", "data/demo/conversation_cafe.wav",
@@ -37,6 +37,9 @@ INCLUDE = [
     "ml_pipeline/noise_followup_20261110/*.py", "ml_pipeline/noise_followup_20261110/*.json",
     "ml_pipeline/noise_followup_20261110/PIPELINE.md", "ml_pipeline/noise_followup_20261110/figures/*.png",
     "data/ml/noise_followup_20261110/*.csv", "data/ml/noise_followup_20261110/*.jsonl",
+    # Latest experiment documentation and public artifacts (not local presenter notes or audio caches).
+    "docs/pitch/README.md", "docs/pitch/REPRODUCE.md", "docs/pitch/current.json", "docs/pitch/metrics.json",
+    "docs/pitch/build_report.py", "docs/pitch/ClearTalk-technical-report.pdf", "docs/pitch/ClearTalk.pptx",
     # Public documentation, README images and attributed two-voice examples.
     "docs/assets/*", ".gitignore", ".gitattributes", ".github/workflows/*", "samples/two_voices_kk_ru_en/*",
 ]

@@ -32,11 +32,11 @@ projections, learning rate 5e-4, one epoch) with Kazakh broadcast speech from th
 
 ## Delegation (2026-10-14)
 
-After round 1 the user asked for all four improvements on offer ("все улучшения сделай … хорошо и качественно"),
+After Round 1 all four proposed improvements were approved,
 one of them "more Kazakh data for the small model". The data needed a download above the 15-20 GB she had
 approved, so she was asked first: the question said that the KSC2 archive can only be read from its beginning,
 that about 30 GB would have to be transferred with a few GB kept, and that another night of training of the small
-model would follow. On 2026-10-14 she answered "да, скачай казахские данные". Her standing rule from the start of
+model would follow. On 2026-10-14 the Kazakh data download was approved. Her standing rule from the start of
 the project applies: pass the pipeline stops yourself, the final test included, and write everything down for her
 review. As before, nothing is recorded as approved before its figures and tables exist on disk.
 

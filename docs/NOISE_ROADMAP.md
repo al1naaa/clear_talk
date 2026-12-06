@@ -1,6 +1,6 @@
-# Noise robustness: current status
+# Noise robustness: historical preparation record
 
-Updated 2026-11-10. The installed model remains the validation-selected round-2 checkpoint.
+Recorded 2026-11-10, before the November follow-up. The subsequent experiments are documented in [the November report and results](pitch/README.md). They retained the validation-selected Round 2 checkpoint; the preparation details below describe the earlier state, not pending release requirements.
 
 ## What works now
 

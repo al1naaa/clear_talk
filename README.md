@@ -10,7 +10,7 @@
 [![FastAPI](https://img.shields.io/badge/FastAPI-009688?logo=fastapi&logoColor=white)](https://fastapi.tiangolo.com/)
 [![Tests](https://github.com/al1naaa/clear_talk/actions/workflows/tests.yml/badge.svg)](https://github.com/al1naaa/clear_talk/actions/workflows/tests.yml)
 
-**English** | [Русский](README_RU.md)
+[Technical defense guide](docs/TECHNICAL_GUIDE.md) · [Live demo](docs/DEMO.md) · [Experiments and report](docs/pitch/README.md)
 
 </div>
 
@@ -19,6 +19,12 @@
 ClearTalk turns a recording of people talking into text: who spoke when, in which language, and what they said.
 It is a course project for *Introduction to NLP* (KBTU, fall 2026) built around one question: **where do
 ready speech recognizers break, and can a small, carefully evaluated fine-tune fix it?**
+
+## Current release and research evidence
+
+The deployed profile retains the validation-selected Round 2 step-600 model, generic turbo for English, and Libri2Mix SepFormer. The November follow-up did not promote a new checkpoint. Earlier experimental logs remain as reproducibility evidence, not as alternative application releases. English is the repository documentation language; multilingual transcripts, localization assets and test fixtures are part of the actual project.
+
+For the course assessment, start with the [technical defense guide](docs/TECHNICAL_GUIDE.md): dataset card, preprocessing, architecture, training setup, learning curves, held-out test results, limitations and file-by-file evidence.
 
 ## Three-language experiments · 21 November 2026
 
@@ -30,9 +36,9 @@ Models and checkpoints were chosen on validation audio. The independent control 
 | Kazakh · KSD | 13.04% / 2.97% | 26.45% / 8.43% | 21.74% / 5.95% |
 | English · LibriSpeech | 4.03% / 2.34% | 4.03% / 2.21% | 6.63% / 3.45% |
 
-Across 18 bilingual pairs rendered with and without added noise, the selected pipeline achieved **29.52% cpWER and +12.17 dB SI-SDR improvement**. Kazakh–Russian pairs with white noise reached 89.92% cpWER. Training a new Whisper adapter and a SepFormer synthesis decoder did not reduce validation transcript errors. Deployment retained the multilingual step-600 weights, English turbo route and Libri2Mix separator.
+Across 18 bilingual pairs (36 mixtures) rendered with and without added noise, the selected pipeline achieved **29.52% cpWER and +12.17 dB SI-SDR improvement**. Kazakh–Russian pairs with white noise reached 89.92% cpWER. Training a new Whisper adapter and a SepFormer synthesis decoder did not reduce validation transcript errors. Deployment retained the multilingual step-600 weights, English turbo route and Libri2Mix separator.
 
-[Technical report](docs/pitch/ClearTalk-technical-report.pdf) · [English slides](docs/pitch/ClearTalk.pptx) · [Aggregate results](docs/pitch/current.json) · [Reproduction commands](docs/pitch/REPRODUCE.md)
+[Technical report](docs/pitch/ClearTalk-technical-report.pdf) · [November experiment slides](docs/pitch/ClearTalk.pptx) · [Aggregate results](docs/pitch/current.json) · [Reproduction commands](docs/pitch/REPRODUCE.md)
 
 ## Highlights
 
@@ -42,7 +48,7 @@ Across 18 bilingual pairs rendered with and without added noise, the selected pi
   model we started from (Whisper large-v3-turbo alone: 43.6%).
 - **Two people talking at once (English):** **26.2% → 20.7%** on speakers never seen in training.
 - **Background voices:** the app's protections against invented text take a held-out test from **34.4% to 21.0%**.
-- **Honest evaluation:** every choice made on validation data, frozen test sets opened once, every step logged.
+- **Evidence-based evaluation:** checkpoint and routing choices made on validation data, with frozen test results, audit caveats and failed experiments documented.
 - **Runs locally:** a FastAPI service with a browser interface; nothing leaves the computer.
 
 ## What it does
@@ -126,10 +132,9 @@ models; the training steps to rebuild them are in [docs/DETAILS.md](docs/DETAILS
 
 ## Quick start
 
-For the checked Kazakh/Russian overlap demonstration, see [the presentation guide](docs/DEMO_RU.md).
+For the checked Kazakh/Russian overlap demonstration, see [the live demo guide](docs/DEMO.md).
 Choose Conversation, Speakers: "2 · at the same time", then load the Kazakh + Russian demo.
-The result includes separate playable tracks and attributed transcripts. This is a controlled
-demonstration, not a held-out multilingual-overlap accuracy result.
+The result includes separate playable tracks and attributed transcripts. The prepared example is a functional demonstration, not the independent November bilingual overlap benchmark.
 
 Python 3.12 on macOS, Windows or Linux. A graphics card is optional (NVIDIA only; on a Mac everything runs on
 the CPU).
@@ -208,8 +213,7 @@ docs/                 detailed results, screenshots and the presentation guide
 
 ## Next steps
 
-- Earlier noise-improvement plan: [data audit and proposed experiment](ml_pipeline/noise_followup_20261110/PIPELINE.md).
-  No new model has been promoted. Noise robustness and two foreground speakers are evaluated separately.
+- November noise/overlap follow-up: [results, report and reproduction](docs/pitch/README.md). No new model was promoted. The earlier [data preparation log](ml_pipeline/noise_followup_20261110/PIPELINE.md) is retained as historical experimental evidence. Noise robustness and two foreground speakers are evaluated separately.
 - Measure on real recordings: the app can save a corrected transcript as a private check example
   (`python -m cleartalk_ml.real` scores them).
 - Separate overlapping speech without inventing words.
@@ -229,4 +233,3 @@ Data: [FLEURS](https://huggingface.co/datasets/google/fleurs) (CC BY 4.0),
 [LibriSpeech](https://www.openslr.org/12/) and LibriSpeech-PC (CC BY 4.0),
 [ESC-50](https://github.com/karoldvl/ESC-50) (CC BY-NC 3.0), [AMI](https://groups.inf.ed.ac.uk/ami/corpus/)
 (CC BY 4.0).
-

@@ -8,7 +8,6 @@
 [![PyTorch](https://img.shields.io/badge/PyTorch-EE4C2C?logo=pytorch&logoColor=white)](https://pytorch.org/)
 [![Whisper + LoRA](https://img.shields.io/badge/Whisper-LoRA%20fine--tuned-111111)](https://github.com/openai/whisper)
 [![FastAPI](https://img.shields.io/badge/FastAPI-009688?logo=fastapi&logoColor=white)](https://fastapi.tiangolo.com/)
-[![License: MIT](https://img.shields.io/badge/license-MIT-2ea44f)](LICENSE)
 [![Tests](https://github.com/al1naaa/clear_talk/actions/workflows/tests.yml/badge.svg)](https://github.com/al1naaa/clear_talk/actions/workflows/tests.yml)
 
 **English** | [Русский](README_RU.md)
@@ -231,6 +230,3 @@ Data: [FLEURS](https://huggingface.co/datasets/google/fleurs) (CC BY 4.0),
 [ESC-50](https://github.com/karoldvl/ESC-50) (CC BY-NC 3.0), [AMI](https://groups.inf.ed.ac.uk/ami/corpus/)
 (CC BY 4.0).
 
-## License
-
-The code is released under the [MIT License](LICENSE). Models and data keep their own licences (above).

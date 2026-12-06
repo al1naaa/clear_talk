@@ -14,7 +14,4 @@ and added together. `manifest.json` lists each clip's two sentences, languages a
 In the app: Conversation mode → Speakers: "2 · at the same time" → choose a clip → Transcribe conversation.
 Without that setting Conversation mode writes only one of the two voices.
 
-These are assembled clips of read sentences, not a measurement: the two-voice setting was not scored on a test
-set. Its separator was measured inside Conversation mode on validation recordings with overlap (round-4 log:
-errors 33.7% → 16.0%) and is left off by default because on recordings without two voices at once it wrote
-extra text.
+These assembled clips of read sentences are demonstrations, not an independent test set. The November follow-up evaluated the explicit two-voice mode on separate controlled bilingual mixtures; see [the technical report and aggregate measurements](../../docs/pitch/README.md). The separator is left off by default because ordinary turn-taking can otherwise produce duplicate or extra text.

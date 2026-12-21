@@ -10,7 +10,7 @@
 [![FastAPI](https://img.shields.io/badge/FastAPI-009688?logo=fastapi&logoColor=white)](https://fastapi.tiangolo.com/)
 [![Tests](https://github.com/al1naaa/clear_talk/actions/workflows/tests.yml/badge.svg)](https://github.com/al1naaa/clear_talk/actions/workflows/tests.yml)
 
-[Technical defense guide](docs/TECHNICAL_GUIDE.md) · [Live demo](docs/DEMO.md) · [Experiments and report](docs/pitch/README.md)
+[Defense slides](ClearTalk_Defense.pptx) · [Technical guide](docs/TECHNICAL_GUIDE.md) · [Live demo](docs/DEMO.md) · [Experiments and report](docs/pitch/README.md)
 
 </div>
 
@@ -38,7 +38,7 @@ Models and checkpoints were chosen on validation audio. The independent control 
 
 Across 18 bilingual pairs (36 mixtures) rendered with and without added noise, the selected pipeline achieved **29.52% cpWER and +12.17 dB SI-SDR improvement**. Kazakh–Russian pairs with white noise reached 89.92% cpWER. Training a new Whisper adapter and a SepFormer synthesis decoder did not reduce validation transcript errors. Deployment retained the multilingual step-600 weights, English turbo route and Libri2Mix separator.
 
-[Technical report](docs/pitch/ClearTalk-technical-report.pdf) · [November experiment slides](docs/pitch/ClearTalk.pptx) · [Aggregate results](docs/pitch/current.json) · [Reproduction commands](docs/pitch/REPRODUCE.md)
+[Technical report](docs/pitch/ClearTalk-technical-report.pdf) · [Aggregate results](docs/pitch/current.json) · [Reproduction commands](docs/pitch/REPRODUCE.md)
 
 ## Highlights
 
@@ -139,9 +139,11 @@ The result includes separate playable tracks and attributed transcripts. The pre
 Python 3.12 on macOS, Windows or Linux. A graphics card is optional (NVIDIA only; on a Mac everything runs on
 the CPU).
 
-The checked Desktop installation already includes the selected fine-tuned weights. A fresh clone
-does not: the commands below install the pretrained baseline. To reproduce the fine-tuned results,
-restore your model archive or rebuild the weights using the documented training procedure.
+The commands below install the pretrained baseline. For the evaluated system, restore the matching
+model bundles or rebuild the weights using the [training instructions](docs/DETAILS.md).
+The [multilingual profile](deployment/profiles/multilingual_profile.json) and
+[English profile](deployment/profiles/english_profile.json) record the expected directories,
+language routes and file checksums. They do not contain the weights.
 
 ```bash
 git clone https://github.com/al1naaa/clear_talk.git
@@ -163,7 +165,19 @@ starts the app with a double click. For tests, install `requirements-dev.txt` in
 `.venv/bin/python -m pytest -q`. Node.js is required for the browser-state tests; optional model tests
 report skips when training libraries or model files are absent.
 
-No computer at hand: `notebooks/ClearTalk_Colab_App.ipynb` runs the app on Google Colab.
+### Restore a saved installation
+
+If you have the two model bundles, install the application dependencies and extract
+`ClearTalk_multilingual_models.zip` and `ClearTalk_english_models.zip` into the repository root.
+The archives already contain the `models/` prefix. Check that `models/multilingual/profile.json`
+and `models/active_profile.json` match the profiles above before starting the app. Leave these
+profiles out of a baseline-only installation. The app verifies the listed checksums when loading models.
+
+To move an existing installation, run `python scripts/package_models.py` and
+`python scripts/package_models.py --english` on the machine with the weights. Keep the bundles
+in `dist/` separate from the public source archive. Run `python scripts/package_source.py`
+for the code, reports, presentation and public demo files used by the
+[Colab notebook](notebooks/ClearTalk_Colab_App.ipynb).
 
 ## How we kept the evaluation honest
 
@@ -213,7 +227,6 @@ docs/                 detailed results, screenshots and the presentation guide
 
 ## Next steps
 
-- November noise/overlap follow-up: [results, report and reproduction](docs/pitch/README.md). No new model was promoted. The earlier [data preparation log](ml_pipeline/noise_followup_20261110/PIPELINE.md) is retained as historical experimental evidence. Noise robustness and two foreground speakers are evaluated separately.
 - Measure on real recordings: the app can save a corrected transcript as a private check example
   (`python -m cleartalk_ml.real` scores them).
 - Separate overlapping speech without inventing words.

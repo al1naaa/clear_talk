@@ -1,27 +1,27 @@
-"""Write dist/ClearTalk_source.zip: code, frozen plans and small manifests - no audio, weights or user data.
+"""Write dist/ClearTalk_source.zip: code, reports, frozen plans and public demo audio. Excludes weights and user data.
 
     .venv-train/bin/python scripts/package_source.py          (Windows: .venv-train\\Scripts\\python scripts\\package_source.py)
 
 The archive carries the project between computers and is what
 the Colab notebook expects to be uploaded. Model weights travel separately: scripts/package_models.py.
 Files are chosen from an explicit
-allow-list, so recordings, datasets, virtual environments and secrets can never be included.
+allow-list, excluding private recordings, raw training data, virtual environments and secrets.
 """
 import zipfile
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 INCLUDE = [
-    "README.md", "LICENSE", "requirements.txt", "requirements-dev.txt", "requirements-train.txt", "requirements-pitch.txt", "pytest.ini",
+    "README.md", "requirements.txt", "requirements-dev.txt", "requirements-train.txt", "requirements-pitch.txt", "pytest.ini",
     "Dockerfile", ".dockerignore", "Start ClearTalk.command", "Start ClearTalk.bat",
     "backend/*.py", "web/*", "cleartalk_asr/*.py", "scripts/*.py", "tests/*.py",
     "ml_pipeline_english/*.py", "ml_pipeline_english/PIPELINE.md", "ml_pipeline_english/data_profile.json",
     "ml_pipeline_english/figures/*.png", "ml_pipeline/*.py", "ml_pipeline/PIPELINE.md", "ml_pipeline/data_profile.json", "ml_pipeline/reports/*",
     "ml_pipeline/figures/*.png",
-    "ml_pipeline/.guard_state.json",
+    "ml_pipeline/.guard_state.json", "ml_pipeline_english/.guard_state.json",
     "data/asr/plans/*", "data/asr/results/*.json", "data/v4/esc10/manifest.json", "data/v4/esc10/LICENSE",
     "data/demo/metadata.json", "data/demo/mix.wav", "data/demo/noise.wav", "data/demo/source1.wav", "data/demo/source2.wav",
-    "deployment/*", "notebooks/*.ipynb",
+    "deployment/*", "deployment/profiles/english_profile.json", "deployment/profiles/multilingual_profile.json", "notebooks/*.ipynb",
     "docs/DETAILS.md", "docs/DEMO.md", "docs/TECHNICAL_GUIDE.md", "docs/NOISE_ROADMAP.md", "docs/LOCAL_CHECK_2026-11-10.json", "docs/NOISE_SMOKE_2026-11-10.json",
     # multilingual work: code, frozen recipes, validation/test transcripts and scores, the assembled demo
     "cleartalk_ml/*.py", "data/ml/plans/*", "data/ml/results/*.json", "data/ml/results/hyp/*.jsonl",
@@ -39,7 +39,7 @@ INCLUDE = [
     "data/ml/noise_followup_20261110/*.csv", "data/ml/noise_followup_20261110/*.jsonl",
     # Latest experiment documentation and public artifacts (not local presenter notes or audio caches).
     "docs/pitch/README.md", "docs/pitch/REPRODUCE.md", "docs/pitch/current.json", "docs/pitch/metrics.json",
-    "docs/pitch/build_report.py", "docs/pitch/ClearTalk-technical-report.pdf", "docs/pitch/ClearTalk.pptx",
+    "docs/pitch/build_report.py", "docs/pitch/ClearTalk-technical-report.pdf", "ClearTalk_Defense.pptx",
     # Public documentation, README images and attributed two-voice examples.
     "docs/assets/*", ".gitignore", ".gitattributes", ".github/workflows/*", "samples/two_voices_kk_ru_en/*",
 ]

@@ -1,0 +1,37 @@
+{
+  "version": 5,
+  "separator": {
+    "id": "speechbrain/sepformer-libri2mix",
+    "directory": "candidates-v3/sepformer-libri2mix",
+    "files_sha256": {
+      "hyperparams.yaml": "19b0c807be63a5767509c30adb5c0176688ff2d077fd9bb95d0cf188cbd4d4e5",
+      "encoder.ckpt": "740d082e75b92370bc12f176d5b5554f6383cf8bc607da8ac8a550255987ed4a",
+      "decoder.ckpt": "05340634088efb00ec448f548af107d5d932057ea214dd64497f34106247e184",
+      "masknet.ckpt": "f54762647082a8fe75a1cacc6c3d463b967223fc77c836cc4fb8ca2a272d9a75"
+    }
+  },
+  "recognizers": {
+    "baseline": {
+      "name": "Whisper small.en (pretrained)",
+      "directory": "candidates-v3/whisper-small.en",
+      "files_sha256": {
+        "model.bin": "62b2a45b05ee59acb4a5341b33ee35e041395d378d418a18acfe4c9e768ee37a",
+        "config.json": "666a9605530ac1f61fa8177f3702b4dacec9966749e42610839fcc32661d5fae",
+        "tokenizer.json": "929c5252409436dce1b38a75d1abbcb5e132d170d8e324e4e04ed915fa2d22df",
+        "vocabulary.txt": "ff77588746d3a2595d32ab5b69ffd7b95ce2441ac57533cb66fc3eb575a115cf"
+      }
+    },
+    "cleartalk": {
+      "name": "ClearTalk Whisper small.en (LoRA fine-tuned)",
+      "directory": "whisper-small.en-cleartalk",
+      "files_sha256": {
+        "model.bin": "a4f4783e02d263581907d478f9de62ed675911acb76bc5888fd17f456e1e0a35",
+        "config.json": "8e2386329b07e5915793d19f308d8d53a0768ee27689abd7dc9756b5b9c1e8ac",
+        "tokenizer.json": "287537d5be89a39bd18e7e3875ad9900faa668493fb759392b8f52a492eca5db"
+      }
+    }
+  },
+  "default_model": "cleartalk",
+  "asr_policy": "english-vad-v1",
+  "transcription_policy_sha256": "1e675c7745f1fb4d9cb7f7709ed40178591e73c8ea5fdcbf7bda5065e52f3b68"
+}

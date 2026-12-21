@@ -93,6 +93,8 @@ def test_private_recordings_never_enter_the_source_archive(tmp_path, monkeypatch
     assert not any(name.startswith("data/real/") or name.startswith("data/jobs/") for name in packaged), private
     assert not any(name.startswith("docs/dev/") for name in packaged)
     assert not {"docs/PRESENTATION_RU.md", "docs/SPEECH_RU.md"} & packaged
-    assert {"web/i18n.js", "web/app.js", "ml_pipeline/round2/PIPELINE.md", "cleartalk_ml/final_test_b.py",
+    assert {"deployment/profiles/english_profile.json", "deployment/profiles/multilingual_profile.json",
+            "ml_pipeline_english/.guard_state.json", "ClearTalk_Defense.pptx", "docs/pitch/ClearTalk-technical-report.pdf",
+            "web/i18n.js", "web/app.js", "ml_pipeline/round2/PIPELINE.md", "cleartalk_ml/final_test_b.py",
             "scripts/select_round2.py", "scripts/night_round2.sh", "data/ml/plans/testB-units.csv"} <= packaged
     assert not any(name.endswith((".wav", ".bin", ".safetensors", ".pt")) and not name.startswith(("data/demo/", "samples/")) for name in packaged)

@@ -1,0 +1,94 @@
+{
+  "version": 1,
+  "recognizers": {
+    "turbo": {
+      "name": "Whisper large-v3-turbo",
+      "directory": "whisper-large-v3-turbo",
+      "languages": [
+        "kk",
+        "ru",
+        "en"
+      ],
+      "files_sha256": {
+        "model.bin": "e76620f83d5f5b69efd3d87e3dc180c1bd21df9fbebacfd4335e5e1efcc018da",
+        "config.json": "27ec8ecb8ba05f3ac81522a7a035bd5ab19a5b567640bf68ccec90ded4fc1726",
+        "tokenizer.json": "297b13372ac43916285644fb9687add3cc62ee2a1adb60da3dc25cc94c1871fd"
+      }
+    },
+    "kazakh": {
+      "name": "Kazakh Whisper large-v3-turbo",
+      "directory": "kazakh-whisper-large-v3-turbo",
+      "languages": [
+        "kk"
+      ],
+      "files_sha256": {
+        "model.bin": "18f45fc1816ec477ca7846d28e13209392c50ee1a6aa2611456a4cad92b082f7",
+        "config.json": "55ebc10a4fc08a7ec048845e68a0d27fa1e2994adad29112572bf905a1858d62",
+        "tokenizer.json": "297b13372ac43916285644fb9687add3cc62ee2a1adb60da3dc25cc94c1871fd"
+      }
+    },
+    "small": {
+      "name": "Whisper small (multilingual)",
+      "directory": "whisper-small",
+      "languages": [
+        "kk",
+        "ru",
+        "en"
+      ],
+      "files_sha256": {
+        "model.bin": "eef2cbde70d256f29b6e3432c85b92becd26f804650e855cc4ff7e66f12122b0",
+        "config.json": "364e66f09ce360358f61e549786419eedc8e6ab709186304dc77f84a3c4966c8",
+        "tokenizer.json": "27fc476bfe7f17299480be2273fc0608e4d5a99aba2ab5dec5374b4482d1a566"
+      }
+    },
+    "cleartalk": {
+      "name": "ClearTalk multilingual (LoRA fine-tuned)",
+      "directory": "whisper-small-cleartalk-multilingual",
+      "languages": [
+        "kk",
+        "ru",
+        "en"
+      ],
+      "files_sha256": {
+        "model.bin": "480ac7491c64357e5e81f6c1febab5a352683d5f2d89ee39160e7d31e508e6f1",
+        "config.json": "364e66f09ce360358f61e549786419eedc8e6ab709186304dc77f84a3c4966c8",
+        "tokenizer.json": "7b469ff15eb7816315aa45eec391f5943d639b9d73d110f5c003df5192fd54e3"
+      }
+    },
+    "cleartalk-large": {
+      "name": "ClearTalk large multilingual (LoRA fine-tuned)",
+      "directory": "whisper-large-cleartalk-multilingual",
+      "languages": [
+        "kk",
+        "ru",
+        "en"
+      ],
+      "files_sha256": {
+        "model.bin": "0cd3c65868237723c728e4d6c721b3c2c67b4bbcd8b8145046f6e5489468189f",
+        "config.json": "27ec8ecb8ba05f3ac81522a7a035bd5ab19a5b567640bf68ccec90ded4fc1726",
+        "tokenizer.json": "5c1bf30c9e716e1477bedef846b01be0013daecb89e9e3ef7ab89b23c178df1b"
+      }
+    }
+  },
+  "routes": {
+    "kk": "cleartalk-large",
+    "ru": "cleartalk-large",
+    "en": "turbo"
+  },
+  "detector": "turbo",
+  "small_recognizer": "cleartalk",
+  "mixed_recognizer": "cleartalk-large",
+  "speaker_model": {
+    "id": "speechbrain/spkrec-ecapa-voxceleb",
+    "directory": "spkrec-ecapa-voxceleb"
+  },
+  "asr_policy": "multilingual-vad",
+  "options": {
+    "mixed_skip_detection": true,
+    "uncertain_to_mixed": true,
+    "cross_check": false,
+    "transcribe_by_region": true,
+    "hide_background_turns": true,
+    "separate_overlaps": false
+  }
+}

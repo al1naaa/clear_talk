@@ -1,0 +1,8 @@
+{
+  "test_fingerprint": "7ef183824cfbbea9268aff0a75293786dca55d253efd4bf53fe8cd81090888a6",
+  "n_test": 796,
+  "test_touches": 1,
+  "duplicates_dropped": 0,
+  "split": "predefined: official speaker-disjoint LibriSpeech subsets",
+  "created": "2026-10-09"
+}

@@ -3,8 +3,10 @@
     python -m cleartalk_asr.ami cut        # find two-speaker overlapping windows, write samples/ami/*.wav
     python -m cleartalk_asr.ami evaluate   # pilot check: both recognizers through the app pipeline
 
-Input (downloaded separately, see samples/ami/README.md): per-meeting ``<meeting>.Mix-Headset.wav``
-and the manual word annotations ``words/<meeting>.<A-D>.words.xml`` under data/ami/downloads/.
+Download the six meetings in MEETINGS from https://groups.inf.ed.ac.uk/ami/corpus/.
+Place each ``<meeting>.Mix-Headset.wav`` under data/ami/downloads/ and the v1.6.2 manual
+word annotations under data/ami/downloads/annotations/words/<meeting>.<A-D>.words.xml.
+The saved pilot results are in data/asr/results/ami-pilot.json.
 A window is kept when exactly two of the four participants speak in it, their speech overlaps,
 and it is bounded by moments where nobody speaks, so no word is cut. References are the
 annotated words of each speaker. This is a small real-data check, not a tuned benchmark: the

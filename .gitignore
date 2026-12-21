@@ -55,3 +55,6 @@ docs/pitch/speaker-notes-*.md
 *.ckpt
 *.pth
 *.onnx
+:memory:.ses
+samples/ami/*.wav
+samples/ami/manifest.json

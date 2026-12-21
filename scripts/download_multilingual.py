@@ -77,7 +77,14 @@ GROUPS = {
 
 def url_of(kind, repo, path):
     prefix = "datasets/" if kind == "dataset" else ""
-    return f"{HUB}/{prefix}{repo}/resolve/main/{path}"
+    # Reuse the source snapshots recorded with the evaluated CTranslate2 exports.
+    revisions = {
+        "openai/whisper-large-v3-turbo": "41f01f3fe87f28c78e2fbf8b568835947dd65ed9",
+        "openai/whisper-small": "973afd24965f72e36ca33b3055d56a652f456b4d",
+        "shyngys879/kazakh-whisper-large-v3-turbo": "dafae810c95496f66184605824be5a0a971d3c09",
+    }
+    revision = revisions.get(repo, "main") if kind == "model" else "main"
+    return f"{HUB}/{prefix}{repo}/resolve/{revision}/{path}"
 
 
 def fetch(url, target, limit=None, attempts=30):

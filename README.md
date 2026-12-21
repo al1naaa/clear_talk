@@ -10,7 +10,7 @@
 [![FastAPI](https://img.shields.io/badge/FastAPI-009688?logo=fastapi&logoColor=white)](https://fastapi.tiangolo.com/)
 [![Tests](https://github.com/al1naaa/clear_talk/actions/workflows/tests.yml/badge.svg)](https://github.com/al1naaa/clear_talk/actions/workflows/tests.yml)
 
-[Defense slides](ClearTalk_Defense.pptx) · [Technical guide](docs/TECHNICAL_GUIDE.md) · [Live demo](docs/DEMO.md) · [Experiments and report](docs/pitch/README.md)
+[Trained models](https://github.com/al1naaa/clear_talk/releases/tag/models-v1.0.0) · [Defense slides](ClearTalk_Defense.pptx) · [Technical guide](docs/TECHNICAL_GUIDE.md) · [Live demo](docs/DEMO.md) · [Experiments and report](docs/pitch/README.md)
 
 </div>
 
@@ -127,8 +127,9 @@ Every table with 95% bootstrap intervals, the validation numbers and the first-r
 | ClearTalk small | Whisper small | 6.5 M of 248 M (2.6%) | FLEURS, KSC2, Golos and assembled mixed-language recordings | stand-in for every language |
 | ClearTalk large | Kazakh Whisper large-v3-turbo | 2.1 M of 811 M (0.3%), decoder only | the same | Kazakh, Russian, mixed speech |
 
-The fine-tuned weights (0.5 to 1.6 GB each) are not stored in git. Without them the app runs with the ready
-models; the training steps to rebuild them are in [docs/DETAILS.md](docs/DETAILS.md).
+The [model release](https://github.com/al1naaa/clear_talk/releases/tag/models-v1.0.0) contains all three
+fine-tuned CTranslate2 exports (2.6 GB total). Download them separately from the code. The
+[training guide](docs/DETAILS.md) explains how the models were built.
 
 ## Quick start
 
@@ -139,8 +140,8 @@ The result includes separate playable tracks and attributed transcripts. The pre
 Python 3.12 on macOS, Windows or Linux. A graphics card is optional (NVIDIA only; on a Mac everything runs on
 the CPU).
 
-The commands below install the pretrained baseline. For the evaluated system, restore the matching
-model bundles or rebuild the weights using the [training instructions](docs/DETAILS.md).
+The commands below install the pretrained dependencies and the three ClearTalk models.
+For the pretrained baseline alone, skip the restore step.
 The [multilingual profile](deployment/profiles/multilingual_profile.json) and
 [English profile](deployment/profiles/english_profile.json) record the expected directories,
 language routes and file checksums. They do not contain the weights.
@@ -155,6 +156,7 @@ python3.12 -m venv .venv
 python3.12 -m venv .venv-train
 .venv-train/bin/python -m pip install -r requirements-train.txt
 .venv-train/bin/python -m cleartalk_ml.convert turbo kazakh small # required before Conversation mode
+.venv/bin/python scripts/restore_release.py                       # downloads and verifies the three fine-tuned models
 .venv/bin/python scripts/launch.py                                # opens http://127.0.0.1:8765
 ```
 
@@ -165,7 +167,18 @@ starts the app with a double click. For tests, install `requirements-dev.txt` in
 `.venv/bin/python -m pytest -q`. Node.js is required for the browser-state tests; optional model tests
 report skips when training libraries or model files are absent.
 
-### Restore a saved installation
+### Restore the trained models
+
+The [restore script](scripts/restore_release.py) checks each download against its SHA-256 digest.
+It verifies the baseline files, installs the three recognizers and activates both profiles.
+If a file already exists with different contents, the script stops before installing anything.
+Move the conflicting file to a safe location before retrying.
+
+If you already downloaded all three ZIP files from the release, keep them together and run
+`.venv/bin/python scripts/restore_release.py --archives /path/to/downloads` after baseline setup.
+You can also use the release page for manual installation.
+
+### Move a complete installation between computers
 
 If you have the two model bundles, install the application dependencies and extract
 `ClearTalk_multilingual_models.zip` and `ClearTalk_english_models.zip` into the repository root.
@@ -236,7 +249,7 @@ docs/                 detailed results, screenshots and the presentation guide
 
 Ready models: [Whisper](https://github.com/openai/whisper) large-v3-turbo, small and small.en (OpenAI, MIT and
 Apache 2.0), [Kazakh Whisper large-v3-turbo](https://huggingface.co/shyngys879/kazakh-whisper-large-v3-turbo)
-(Apache 2.0), [SepFormer](https://huggingface.co/speechbrain/sepformer-libri2mix) and
+(upstream model card: [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/)), [SepFormer](https://huggingface.co/speechbrain/sepformer-libri2mix) and
 [ECAPA-TDNN](https://huggingface.co/speechbrain/spkrec-ecapa-voxceleb) (SpeechBrain, Apache 2.0), Silero VAD
 through [faster-whisper](https://github.com/SYSTRAN/faster-whisper) (MIT).
 
